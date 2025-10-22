@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>College Lost & Found · Sign In</title>
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body data-page="auth">
+  <div class="auth-shell">
+    <div class="auth-card card pad">
+      <div class="auth-header">
+        <div class="brand" style="justify-content:center">
+          <div class="brand-logo"></div>
+          <div>College Lost & Found</div>
+        </div>
+        <div class="auth-title">Welcome</div>
+        <div class="help">Sign in with your college email to continue</div>
+      </div>
+
+      <div class="toggle-auth">
+        <button class="btn secondary" data-toggle-auth>Create account</button>
+      </div>
+
+      <div class="card pad" data-auth-mode="login">
+        <form data-form-login class="grid" style="gap:14px">
+          <div class="field">
+            <label for="email">College Email</label>
+            <input class="input" type="email" id="email" name="email" placeholder="you@college.edu" required />
+          </div>
+          <div class="field">
+            <label for="password">Password</label>
+            <input class="input" type="password" id="password" name="password" minlength="6" placeholder="••••••••" required />
+            <div class="help">At least 6 characters</div>
+          </div>
+          <div class="error" data-error></div>
+          <button class="btn" type="submit">Continue</button>
+        </form>
+        <div class="help" style="margin-top:10px">
+          By continuing you agree to the campus code of conduct.
+        </div>
+        <div style="margin-top:8px; text-align:center">
+          Don't have an account? <a href="./signup.html">Sign up</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/main.js"></script>
+</body>
+<!-- Backend Integration Notes:
+  - Hooks to /api/auth/login (JWT) and redirects to home.html
+-->
+</html>
+
+
+
+
+
+

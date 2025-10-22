@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Dashboard</title>
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body data-page="dashboard">
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="./home.html"><span class="brand-logo"></span><span>Lost & Found</span></a>
+      <nav class="nav-links">
+        <a href="./home.html">Home</a>
+        <a href="./lost.html">Lost Item</a>
+        <a href="./found.html">Found Item</a>
+        <a href="./dashboard.html">My Dashboard</a>
+        <a href="./notifications.html">Notifications</a>
+        <a href="./profile.html">Profile</a>
+      </nav>
+      <div class="nav-actions">
+        <span class="help">Hi, <strong data-user-name>Student</strong></span>
+        <button class="btn ghost" data-action="logout">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="container grid">
+      <section class="card pad fade-in">
+        <h2 style="margin:0 0 10px">My Lost Items</h2>
+        <div class="card pad" style="overflow:auto">
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Location</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody data-tbody-lost></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card pad fade-in">
+        <h2 style="margin:0 0 10px">My Found Items</h2>
+        <div class="card pad" style="overflow:auto">
+          <table>
+            <thead>
+              <tr>
+                <th>Type</th>
+                <th>Location</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody data-tbody-found></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">© <span id="year"></span> College Lost & Found</div>
+  </footer>
+
+  <script src="./js/main.js"></script>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
+
+
+
+
+
+

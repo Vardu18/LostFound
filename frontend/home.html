@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>College Lost & Found · Home</title>
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body data-page="home">
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="./home.html"><span class="brand-logo"></span><span>Lost & Found</span></a>
+      <nav class="nav-links">
+        <a href="./home.html">Home</a>
+        <a href="./lost.html">Lost Item</a>
+        <a href="./found.html">Found Item</a>
+        <a href="./dashboard.html">My Dashboard</a>
+        <a href="./notifications.html">Notifications</a>
+        <a href="./profile.html">Profile</a>
+      </nav>
+      <div class="nav-actions">
+        <span class="help">Hi, <strong data-user-name>Student</strong></span>
+        <button class="btn ghost" data-action="logout">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="container grid two">
+      <section class="card pad fade-in">
+        <h2 style="margin:0 0 8px">Welcome back, <span data-user-name>Student</span> 👋</h2>
+        <div class="help">Quick overview of what's new on campus.</div>
+      </section>
+      <section class="card pad fade-in">
+        <h3 style="margin:0 0 10px">Summary</h3>
+        <div class="grid two">
+          <div class="card pad" style="text-align:center">
+            <div class="help">New lost items</div>
+            <div style="font-size:28px; font-weight:800; color:var(--color-primary)" data-summary-lost>0</div>
+          </div>
+          <div class="card pad" style="text-align:center">
+            <div class="help">New found items</div>
+            <div style="font-size:28px; font-weight:800; color:var(--color-primary)" data-summary-found>0</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card pad fade-in" style="grid-column:1/-1">
+        <h3 style="margin:0 0 10px">Get Started</h3>
+        <div class="toolbar">
+          <a class="btn secondary" href="./lost.html">Report Lost Item</a>
+          <a class="btn" href="./found.html">Report Found Item</a>
+          <a class="btn ghost" href="./dashboard.html">View My Submissions</a>
+        </div>
+      </section>
+
+      <!-- Recent Lost Items Section -->
+      <section class="card pad fade-in" style="grid-column:1/-1">
+        <h3 style="margin:0 0 10px">Recent Lost Items</h3>
+        <div class="help" style="margin-bottom: 15px">Click on any item to see details and contact information</div>
+        <div data-lost-items-list class="grid three" style="gap: 15px">
+          <!-- Lost items will be populated here -->
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Item Detail Modal -->
+  <div id="item-detail-modal" class="modal" style="display: none;">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="modal-item-title">Item Details</h2>
+        <span class="modal-close">&times;</span>
+      </div>
+      <div class="modal-body">
+        <div class="item-detail-grid">
+          <div class="item-detail-photo">
+            <div id="modal-item-photo" class="item-photo-large">?</div>
+          </div>
+          <div class="item-detail-info">
+            <h3 id="modal-item-name">Item Name</h3>
+            <div class="item-detail-row">
+              <span class="label">Category:</span>
+              <span id="modal-item-category">-</span>
+            </div>
+            <div class="item-detail-row">
+              <span class="label">Location:</span>
+              <span id="modal-item-location">-</span>
+            </div>
+            <div class="item-detail-row">
+              <span class="label">Date Lost:</span>
+              <span id="modal-item-date">-</span>
+            </div>
+            <div class="item-detail-row">
+              <span class="label">Posted by:</span>
+              <span id="modal-user-name">-</span>
+            </div>
+            <div class="item-detail-row">
+              <span class="label">Contact:</span>
+              <a id="modal-user-email" href="mailto:">-</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">© <span id="year"></span> College Lost & Found</div>
+  </footer>
+
+  <script src="./js/main.js"></script>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
+
+
+
+
+
+

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Report Lost Item</title>
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body data-page="lost">
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="./home.html"><span class="brand-logo"></span><span>Lost & Found</span></a>
+      <nav class="nav-links">
+        <a href="./home.html">Home</a>
+        <a href="./lost.html">Lost Item</a>
+        <a href="./found.html">Found Item</a>
+        <a href="./dashboard.html">My Dashboard</a>
+        <a href="./notifications.html">Notifications</a>
+        <a href="./profile.html">Profile</a>
+      </nav>
+      <div class="nav-actions">
+        <span class="help">Hi, <strong data-user-name>Student</strong></span>
+        <button class="btn ghost" data-action="logout">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="container grid two">
+      <section class="card pad fade-in">
+        <h2 style="margin:0 0 10px">Report a Lost Item</h2>
+        <form data-form-lost class="grid" style="gap:14px">
+          <div class="field">
+            <label>Item name</label>
+            <input class="input" name="name" required placeholder="e.g., Black Wallet" />
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label>Location lost</label>
+              <input class="input" name="location" required placeholder="e.g., Library" />
+            </div>
+            <div class="field">
+              <label>Date lost</label>
+              <input class="input" type="date" name="date" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label>Category</label>
+              <select name="category" required>
+                <option value="">Select Category</option>
+                <option value="Electronics">Electronics</option>
+                <option value="ID Cards">ID Cards</option>
+                <option value="Books">Books</option>
+                <option value="Accessories">Accessories</option>
+                <option value="Others">Others</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Image URL (optional)</label>
+              <input class="input" type="url" name="photoUrl" placeholder="https://..." />
+              <div class="help">Paste a direct image URL</div>
+            </div>
+          </div>
+          <button class="btn" type="submit">Submit Lost Report</button>
+        </form>
+        <div class="help" style="margin-top:8px">This will POST to <code>/api/lost</code>.</div>
+      </section>
+
+      <section class="card pad fade-in">
+        <h3 style="margin:0 0 10px">Browse Lost Items</h3>
+        <div class="toolbar" style="margin-bottom:10px">
+          <input class="input" placeholder="Search item name..." data-search />
+          <select data-category>
+            <option>All</option>
+            <option>Electronics</option>
+            <option>ID Cards</option>
+            <option>Books</option>
+            <option>Accessories</option>
+            <option>Others</option>
+          </select>
+        </div>
+        <div class="grid" data-list style="gap:12px"></div>
+        <div class="help" style="margin-top: 15px;">Click on any item to see details and contact information</div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Item Detail Modal -->
+  <div id="item-detail-modal" class="modal" style="display: none;">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="modal-item-title">Item Details</h2>
+        <span class="modal-close">&times;</span>
+      </div>
+      <div class="modal-body">
+        <div class="item-detail-grid">
+          <div class="item-detail-photo">
+            <div id="modal-item-photo" class="item-photo-large">?</div>
+          </div>
+          <div class="item-detail-info">
+            <h3 id="modal-item-name">Item Name</h3>
+            <div class="item-detail-row">
+              <span class="label">Category:</span>
+              <span id="modal-item-category">-</span>
+            </div>
+            <div class="item-detail-row">
+              <span class="label">Location:</span>
+              <span id="modal-item-location">-</span>
+            </div>
+            <div class="item-detail-row">
+              <span class="label">Date Lost:</span>
+              <span id="modal-item-date">-</span>
+            </div>
+            <div class="item-detail-row">
+              <span class="label">Posted by:</span>
+              <span id="modal-user-name">-</span>
+            </div>
+            <div class="item-detail-row">
+              <span class="label">Contact:</span>
+              <a id="modal-user-email" href="mailto:">-</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">© <span id="year"></span> College Lost & Found</div>
+  </footer>
+
+  <script src="./js/main.js"></script>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
+
+
+
+
+
+

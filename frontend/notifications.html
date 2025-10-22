@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notifications - Lost & Found</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="container">
+    <nav class="nav">
+      <div class="brand">
+        <div class="brand-logo"></div>
+        Lost & Found
+      </div>
+      <div class="nav-links">
+        <a href="home.html">Home</a>
+        <a href="lost.html">Lost Items</a>
+        <a href="found.html">Found Items</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="notifications.html">Notifications</a>
+        <a href="profile.html">Profile</a>
+      </div>
+      <div class="nav-actions">
+        <span data-user-name>Student</span>
+        <button class="btn ghost" data-action="logout">Logout</button>
+      </div>
+    </nav>
+
+    <div class="page">
+      <h1>📬 Notifications</h1>
+      <p class="help">Here you can see all requests and responses for your lost and found items.</p>
+
+      <!-- Notifications for Lost Items -->
+      <section style="margin-bottom: 32px;">
+        <h2>🔍 Your Lost Items - Found Responses</h2>
+        <div class="card pad">
+          <div id="lost-notifications-list" data-lost-notifications-list>
+            <div class="help">Loading your lost item notifications...</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Notifications for Found Items -->
+      <section style="margin-bottom: 32px;">
+        <h2>📦 Your Found Items - Claim Requests</h2>
+        <div class="card pad">
+          <div id="found-notifications-list" data-found-notifications-list>
+            <div class="help">Loading your found item notifications...</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- All Matches Status -->
+      <section>
+        <h2>🤝 All Match Status</h2>
+        <div class="card pad">
+          <div id="all-matches-list" data-all-matches-list>
+            <div class="help">Loading match history...</div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Notification Action Modal -->
+  <div id="notification-modal" class="modal" style="display: none;">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="notification-modal-title">Notification Action</h3>
+        <span class="modal-close">&times;</span>
+      </div>
+      <div class="modal-body">
+        <div id="notification-details"></div>
+        <div class="modal-actions" style="margin-top: 20px;">
+          <button id="confirm-match-btn" class="btn btn-success">Confirm Match</button>
+          <button id="reject-match-btn" class="btn secondary">Reject</button>
+          <button class="btn ghost modal-close">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

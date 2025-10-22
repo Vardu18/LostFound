@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile</title>
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body data-page="profile">
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="./home.html"><span class="brand-logo"></span><span>Lost & Found</span></a>
+      <nav class="nav-links">
+        <a href="./home.html">Home</a>
+        <a href="./lost.html">Lost Item</a>
+        <a href="./found.html">Found Item</a>
+        <a href="./dashboard.html">My Dashboard</a>
+        <a href="./notifications.html">Notifications</a>
+        <a href="./profile.html">Profile</a>
+      </nav>
+      <div class="nav-actions">
+        <span class="help">Hi, <strong data-user-name>Student</strong></span>
+        <button class="btn ghost" data-action="logout">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="container grid two">
+      <section class="card pad fade-in">
+        <h2 style="margin:0 0 10px">Profile</h2>
+        <form data-form-profile class="grid" style="gap:14px">
+          <div class="field">
+            <label>Name</label>
+            <input class="input" name="name" placeholder="Your name" />
+          </div>
+          <div class="field">
+            <label>Email</label>
+            <input class="input" name="email" type="email" readonly />
+            <div class="help">Managed by your college credentials</div>
+          </div>
+          <div class="field">
+            <label>Contact Number</label>
+            <input class="input" name="contact" placeholder="Optional" />
+          </div>
+          <div class="field">
+            <label>Profile Photo URL</label>
+            <input class="input" name="photoUrl" type="url" placeholder="https://..." />
+            <div class="help">Paste a direct image URL</div>
+          </div>
+          <button class="btn" type="submit">Save Changes</button>
+        </form>
+      </section>
+
+      <section class="card pad fade-in">
+        <h3 style="margin:0 0 10px">Account</h3>
+        <div class="grid">
+          <div class="card pad">
+            <div class="help">Signed in as</div>
+            <div><strong data-user-name>Student</strong></div>
+          </div>
+          <div class="card pad">
+            <div class="help">Actions</div>
+            <button class="btn ghost" data-action="logout">Sign out</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">© <span id="year"></span> College Lost & Found</div>
+  </footer>
+
+  <script src="./js/main.js"></script>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
+
+
+
+
+
+

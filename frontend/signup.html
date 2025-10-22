@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>College Lost & Found · Sign Up</title>
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body data-page="auth">
+  <div class="auth-shell">
+    <div class="auth-card card pad">
+      <div class="auth-header">
+        <div class="brand" style="justify-content:center">
+          <div class="brand-logo"></div>
+          <div>College Lost & Found</div>
+        </div>
+        <div class="auth-title">Create Account</div>
+        <div class="help">Sign up with your college email to get started</div>
+      </div>
+      <form data-form-signup class="auth-form">
+        <div class="form-group">
+          <label for="fullName">Full Name</label>
+          <input type="text" id="fullName" name="fullName" required />
+        </div>
+        <div class="form-group">
+          <label for="email">College Email</label>
+          <input type="email" id="email" name="email" required />
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" required />
+        </div>
+        <div class="form-group">
+          <label for="confirmPassword">Confirm Password</label>
+          <input type="password" id="confirmPassword" name="confirmPassword" required />
+        </div>
+        <div class="error" data-error></div>
+        <button type="submit" class="btn btn-primary btn-block">Sign Up</button>
+        <div class="auth-links">
+          Already have an account? <a href="index.html" data-toggle-auth>Sign In</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="./js/main.js"></script>
+        fullName: document.getElementById('fullName').value,
+        email: document.getElementById('email').value,
+        password: document.getElementById('password').value,
+        confirmPassword: document.getElementById('confirmPassword').value
+      };
+
+      if (formData.password !== formData.confirmPassword) {
+        alert('Passwords do not match!');
+        return;
+      }
+
+      try {
+        const response = await fetch('/api/auth/signup', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(formData)
+        });
+
+        if (response.ok) {
+          window.location.href = 'index.html';
+        } else {
+          const error = await response.json();
+          alert(error.message || 'Failed to sign up. Please try again.');
+        }
+      } catch (error) {
+        console.error('Error:', error);
+        alert('An error occurred. Please try again.');
+      }
+    });
+  </script>
+</body>
+</html>
